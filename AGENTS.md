@@ -1,39 +1,21 @@
-## MCP Gateway
+## MCP CLI (`mcpc`)
 
-Use the gateway as the only path to MCP tools.
+Use the `mcpc` CLI tool as the sole path for all Model Context Protocol (MCP) server interactions, tool execution, resource reading, and prompts.
 
-## Rules
+## Target Servers
+"@context7", "@Ref", "@exa", "@jina", "@21st", "@shadcn-ui", "@ssh", "@grep", "@serena","@graphify" ,"@sequential-thinking", "@codegraph", @morphllm-fast-apply
 
-- Never enumerate all tools.
-- Always use: search -> describe -> invoke.
-- Use specific search terms, not generic ones.
-- Do not guess arguments; inspect schema first.
-- Use async only for long-running jobs.
-- Wait for async completion before reporting done.
 
-## Allowed servers
+### Rules & Workflow
+- **Exclusive Path:** Never call MCP servers directly; always route through `mcpc` or `npx @apify/mcpc`.
+- **Scripting Mode:** Always use `--json` for programmatic calls and code mode.
+- **Inspect First:** Verify tool schemas and arguments before invocation. Do not guess parameters.
+- **Targeted Operations:** Connect to the specific server session, list relevant tools, and execute precisely. Avoid blind enumeration of all tools.
+- **Async Execution:** Use async execution only for long-running tasks and wait for completion before reporting done.
 
-- context7
-- Ref
-- exa
-- jina
-- playwright
-- magic
-- shadcn-ui
-
-## Workflow
-
-1. `gateway.search` to find the most relevant tool.
-2. `gateway.describe` to confirm the exact schema.
-3. `gateway.invoke` for normal calls.
-4. `gateway.invoke_async` + `gateway.invoke_status` for long jobs.
-
-## Defaults
-
-- Search limit: 3-5
-- Quick timeout: 10000ms
-- Normal timeout: 30000ms
-- Long timeout: 60000ms+
+### Command Reference
+- Interactive/Persistent session: `mcpc connect <server>`
+- Direct execution / scripting: `mcpc --json <server> <tool> [args...]`
 
 ## Recovery
 
@@ -207,13 +189,29 @@ Before finishing, ask:
 
 If any answer is bad, revise before returning.
 
-# graphify
+# Code Base Knowledge & Traversal Tools
 
-- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
-  When the user types `/graphify`, invoke the Skill tool with `skill: "graphify"` before doing anything else.
+---
 
-Rules:
+## 1. CodeGraph
+In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), use CodeGraph **BEFORE** using `grep`, `find`, or reading files directly.
 
-- Before answering architecture or codebase questions, read graphify-out/GRAPH_REPORT.md for god nodes and community structure
-- If graphify-out/wiki/index.md exists, navigate it instead of reading raw files
-- After modifying code files in this session, run `graphify update .` to keep the graph current (AST-only, no API cost)
+If no `.codegraph/` directory exists, skip CodeGraph entirely.
+
+### Tool Access:
+- **MCP Tool (Preferred):** Use `codegraph_explore` to answer most code questions in one call.
+- **CLI Shell (Fallback):** Execute `codegraph <command>` directly via shell.
+
+### Available Commands:
+- **Explore Area:** `codegraph explore "<query_or_symbols>"`  
+  *Returns relevant symbols' source + call paths in one shot (handles dynamic dispatch).*
+- **Search Symbols:** `codegraph query "<search_term>"`  
+  *Search for specific symbols across the codebase.*
+- **Find Callers:** `codegraph callers "<symbol>"`  
+  *Find all functions/methods calling a specific symbol.*
+- **Find Callees:** `codegraph callees "<symbol>"`  
+  *Find all functions/methods called by a specific symbol.*
+- **Impact Analysis:** `codegraph impact "<symbol>"`  
+  *Analyze what code is affected if a symbol is modified.*
+- **Affected Tests:** `codegraph affected [files...]`  
+  *Find test files affected by changed source files.*

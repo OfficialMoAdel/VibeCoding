@@ -1,5 +1,5 @@
 ---
-name: premortem
+name: pre-mortem
 description: "Run a premortem on any plan, launch, product, hire, strategy, or decision. Assume it already failed 6 months later and work backward to find every reason why. Produce a revised plan with the blind spots exposed. REQUIRED TRIGGERS: 'premortem this', 'premortem my', 'run a premortem', 'what could kill this', 'stress test this plan', 'what am I missing here', 'find the blind spots'. STRONG TRIGGERS: 'what could go wrong', 'am I missing something', 'poke holes in this', 'where will this break', 'devil’s advocate'. DO NOT trigger on simple feedback requests, factual questions, or LLM Council requests. DO trigger when someone has a plan or commitment where the cost of being wrong is high."
 ---
 
