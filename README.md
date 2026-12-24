@@ -30,6 +30,7 @@ npx skills add OfficialMoAdel/VibeCoding
 | [product-deslop](skills/product-deslop/SKILL.md) | تدقيق مستقل للمشروع والكود من المبادئ الأولى لإزالة التعقيد الزائد (`AI slop`) والديون التقنية والميزات غير المكتملة مع خارطة `P0–P3`. |
 | [second-order-thinking](skills/second-order-thinking/SKILL.md) | تتبّع التبعات من الدرجة الثانية والثالثة والآثار الجانبية وردود فعل الآخرين للقرارات الكبيرة أو التنافسية وإعادة تصميم البديل الأفضل. |
 | [socratic-learning-loop](skills/socratic-learning-loop/SKILL.md) | معلّم سقراطي وحلقة تدريب يومية تعتمد على التلميحات والاختبارات وخرائط إتقان `0–5` و`Teach Back` و`Role-Play` بدل الإجابات المباشرة. |
+| [structured-problem-solving](skills/structured-problem-solving/SKILL.md) | تفكيك المشكلات الغامضة بشجرة `MECE` والفرضيات وأولوية `80/20` وصياغة توصيات تنفيذية بأسلوب `SCQA` ومبدأ الهرم. |
 | [systems-thinking](skills/systems-thinking/SKILL.md) | تشخيص المشكلات المتكررة في الحياة والعمل والمال والعادات برسم بنية النظام والمصائد واقتراح نقطة رافعة هيكلية بدل نصائح الإرادة. |
 | [systems-thinking-ops](skills/systems-thinking-ops/SKILL.md) | تشخيص الأعطال المتكررة وعنق الزجاجة والديون التشغيلية في بيئات الهندسة والـ DevOps والـ SysAdmin واقتراح حلول هيكلية وأتمتة. |
 
@@ -51,6 +52,7 @@ VibeCoding/
     ├── product-deslop/              # تنظيف المشاريع من AI slop وبناء خارطة P0–P3
     ├── second-order-thinking/       # التفكير من الدرجة الثانية والثالثة
     ├── socratic-learning-loop/      # المعلّم السقراطي وحلقة التعلّم النشط
+    ├── structured-problem-solving/  # تفكيك المشكلات بشجرة MECE ومذكرات SCQA
     ├── systems-thinking/            # التفكير المنظومي للمشكلات المتكررة
     └── systems-thinking-ops/        # التفكير المنظومي للعمليات والبنية التحتية
 ```

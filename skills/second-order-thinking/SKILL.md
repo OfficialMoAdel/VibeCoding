@@ -35,6 +35,8 @@ Pick only the 2-3 checks that actually change the decision and skip the rest:
 - **Daily habits or recurring costs:** Multiply one day's effect by 365 and judge the yearly total.
 - **Consensus moves:** Ask what the crowd has already priced in or acted on, and where the uncrowded angle is.
 - **Early discomfort:** Check whether the pain is a mistake or the entry price for a strong later payoff with little competition.
+- **Risk of ruin and odds (hard veto):** Weigh uncertain outcomes as probability bets (risk vs. reward), and reject any option carrying risk of ruin (an outcome that takes you out of the game) regardless of how good the odds look.
+- **Time pressure ("whose clock is running?"):** Check whether time works for you or against you; lower burn or no deadline lets you outwait pressured rivals, while rushing hands them leverage.
 
 ### 4. Redesign the move
 
